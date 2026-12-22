@@ -1,0 +1,211 @@
+/* ============================================================
+   AnimeSky design system — "Vermilion Ember" (v5.0 redesign)
+   Independent identity: moss-charcoal surfaces, torii-vermilion
+   accent, Outfit type. NOT derived from any other client.
+
+   Three themes switched via [data-theme] on <html>:
+     dark (default) | anilist | catppuccin
+   The retired light/system entries migrate to dark in ThemeContext.
+   A `dark-mode` class is kept on <html> for compat.
+
+   Contrast notes (WCAG):
+   - text #F2F5F3 on #0B100D ≈ 17.3:1 (AAA)
+   - muted #9AA69E on #0B100D ≈ 7.3:1 (AAA)
+   - accent #FF5C3D on #0B100D ≈ 6.0:1 (AA)
+   - on-accent #1A0C08 on #FF5C3D ≈ 6.1:1 (AA)
+   - light accent #C6381A on #F4F6F4 ≈ 4.9:1 (AA)
+   ============================================================ */
+
+:root {
+  --app-font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif,
+    Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+
+  /* radius scale — buttons/chips stay crisp (cinema), cards round */
+  --radius-xs: 0.25rem; /* 4px  — micro chips */
+  --radius-sm: 0.375rem; /* 6px  — buttons, inputs */
+  --radius-md: 0.625rem; /* 10px — cards, posters */
+  --radius-lg: 1rem; /* 16px — panels, modals, floating chrome */
+  --radius-pill: 999px; /* pills only */
+
+  /* z-index scale */
+  --z-index-below: -1;
+  --z-index-base: 0;
+  --z-index-above: 1;
+  --z-index-sticky: 10;
+  --z-index-content: 100;
+  --z-index-loading: 200;
+  --z-index-dropdown: 300;
+  --z-index-tooltip: 400;
+  --z-index-popover: 500;
+  --z-index-navbar: 600;
+  --z-index-mobile-menu: 700;
+  --z-index-modal-backdrop: 800;
+  --z-index-sidebar: 900;
+  --z-index-modal: 1000;
+  --z-index-popup: 1100;
+  --z-index-max: 9999;
+
+  /* shared semantic colors (theme-independent) */
+  --completed: #00aaff;
+  --cancelled: #ff0000;
+  --not-yet-aired: #ffa500;
+  --favourite: #e85d8a;
+  --favourite-bg: rgb(232 93 138 / 10%);
+  --global-shadow-light: rgba(0, 0, 0, 0.3);
+}
+
+/* touch devices get a slightly rounder card radius */
+@media (pointer: coarse) {
+  :root {
+    --global-border-radius: 0.75rem;
+  }
+}
+
+/* DARK (default) — Vermilion Ember */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --global-primary-bg: #0b100d;
+  --global-primary-bg-tr: rgba(11, 16, 13, 0.9);
+  --global-secondary-bg: #111813;
+  --global-tertiary-bg: #1a221c;
+  --global-div: #141b16;
+  --global-div-tr: #0f150f;
+  --global-div-tr-2: rgba(15, 21, 15, 0.3);
+  --global-border-color: rgba(245, 250, 247, 0.09);
+  --global-text: #f2f5f3;
+  --global-text-muted: #9aa69e;
+  --global-text-muted-strong: #b5c0b8;
+  --global-card-bg: #141b17;
+  --global-card-title-bg: #101612;
+  --global-card-shadow: rgba(0, 0, 0, 0.55);
+  --global-primary-skeleton: rgba(154, 166, 158, 0.08);
+  --global-secondary-skeleton: rgba(154, 166, 158, 0.18);
+  --global-button-bg: #1a221c;
+  --global-button-bg-light: #232c25;
+  --global-button-hover-bg: #232c25;
+  --global-button-text: #f2f5f3;
+  --global-button-shadow: rgba(0, 0, 0, 0.55);
+  --global-shadow: rgba(0, 0, 0, 0.55);
+  --global-border-radius: 0.625rem;
+  /* accent — torii vermilion */
+  --primary-accent: #ff5c3d;
+  --primary-accent-contrast: #1a0c08;
+  --primary-accent-bg: #8a2e1d;
+  --primary-accent-tr: rgba(255, 92, 61, 0.16);
+  --primary-accent-dk-tr: rgba(255, 92, 61, 0.08);
+  --ongoing: #9be87a;
+  --ongoing-dot-color: #9be87a;
+  --completed-indicator-color: #00aaff;
+  --cancelled-indicator-color: #ff0000;
+  --not-yet-aired-indicator-color: #ffa500;
+  --default-indicator-color: #808080;
+  --opposite: #ffffff;
+  --meta-theme-color: #0b100d;
+}
+
+/* LIGHT — clean paper (neutral, not a green-tinted inversion) */
+
+/* ANILIST — deep-sea blue identity, ember accent */
+:root[data-theme='anilist'] {
+  color-scheme: dark;
+  --global-primary-bg: rgb(11, 22, 34);
+  --global-primary-bg-tr: rgba(11, 22, 34, 0.9);
+  --global-secondary-bg: rgb(21, 31, 46);
+  --global-tertiary-bg: rgb(15, 22, 31);
+  --global-div: #151f2e;
+  --global-div-tr: #0f1928;
+  --global-div-tr-2: rgba(15, 25, 40, 0.3);
+  --global-border-color: rgba(159, 173, 189, 0.1);
+  --global-text: rgb(159, 173, 189);
+  --global-text-muted: rgb(114, 138, 161);
+  --global-text-muted-strong: rgb(137, 156, 175);
+  --global-card-bg: rgb(15, 22, 31);
+  --global-card-title-bg: rgb(6, 12, 19);
+  --global-card-shadow: rgba(0, 5, 15, 0.6);
+  --global-primary-skeleton: rgba(159, 173, 189, 0.1);
+  --global-secondary-skeleton: rgba(159, 173, 189, 0.3);
+  --global-button-bg: rgb(30, 42, 56);
+  --global-button-bg-light: rgb(6, 12, 19);
+  --global-button-hover-bg: rgb(21, 31, 46);
+  --global-button-text: rgb(159, 173, 189);
+  --global-button-shadow: rgba(0, 5, 15, 0.6);
+  --global-shadow: rgba(0, 5, 15, 0.6);
+  --global-border-radius: 0.625rem;
+  --primary-accent: #ff6b4d;
+  --primary-accent-contrast: #1a0c08;
+  --primary-accent-bg: #7e3324;
+  --primary-accent-tr: rgba(255, 107, 77, 0.16);
+  --primary-accent-dk-tr: rgba(255, 107, 77, 0.08);
+  --ongoing: #9be87a;
+  --ongoing-dot-color: #9be87a;
+  --completed-indicator-color: #00aaff;
+  --cancelled-indicator-color: #ff0000;
+  --not-yet-aired-indicator-color: #ffa500;
+  --default-indicator-color: #808080;
+  --opposite: #ffffff;
+  --meta-theme-color: #0b1622;
+
+  /* shell surfaces for the cinematic layer */
+  --surface-1: #0f1621;
+  --surface-2: #151f2e;
+  --surface-3: #1b2638;
+  --surface-glass: rgba(15, 25, 40, 0.76);
+  --ink-soft: #b8c4d4;
+  --line-soft: rgba(159, 173, 189, 0.12);
+  --line-strong: rgba(159, 173, 189, 0.22);
+  --accent-soft: rgba(255, 107, 77, 0.14);
+  --cinema-black: #070d16;
+}
+
+/* CATPPUCCIN — mocha base, ember accent */
+:root[data-theme='catppuccin'] {
+  color-scheme: dark;
+  --global-primary-bg: #1e1e2e;
+  --global-primary-bg-tr: rgba(30, 30, 46, 0.9);
+  --global-secondary-bg: #313244;
+  --global-tertiary-bg: #11111b;
+  --global-div: #282838;
+  --global-div-tr: #181825;
+  --global-div-tr-2: rgba(24, 24, 37, 0.3);
+  --global-border-color: rgba(205, 214, 244, 0.1);
+  --global-text: #cdd6f4;
+  --global-text-muted: #a6adc8;
+  --global-text-muted-strong: rgb(196, 204, 233);
+  --global-card-bg: #313244;
+  --global-card-title-bg: #181825;
+  --global-card-shadow: rgba(17, 17, 27, 0.6);
+  --global-primary-skeleton: rgba(205, 214, 244, 0.1);
+  --global-secondary-skeleton: rgba(205, 214, 244, 0.3);
+  --global-button-bg: #181825;
+  --global-button-bg-light: #575268;
+  --global-button-hover-bg: #585b70;
+  --global-button-text: #cdd6f4;
+  --global-button-shadow: rgba(0, 0, 0, 0.6);
+  --global-shadow: rgba(17, 17, 27, 0.6);
+  --global-border-radius: 0.625rem;
+  --primary-accent: #ff7059;
+  --primary-accent-contrast: #1a0c08;
+  --primary-accent-bg: #7e3324;
+  --primary-accent-tr: rgba(255, 112, 89, 0.16);
+  --primary-accent-dk-tr: rgba(255, 112, 89, 0.08);
+  --ongoing: #a6e3a1;
+  --ongoing-dot-color: #a6e3a1;
+  --completed-indicator-color: #89dceb;
+  --cancelled-indicator-color: #f38ba8;
+  --not-yet-aired-indicator-color: #fab387;
+  --default-indicator-color: #6c7086;
+  --opposite: #11111b;
+  --meta-theme-color: #1e1e2e;
+
+  /* shell surfaces for the cinematic layer */
+  --surface-1: #181825;
+  --surface-2: #313244;
+  --surface-3: #45475a;
+  --surface-glass: rgba(24, 24, 37, 0.8);
+  --ink-soft: #cdd6f4;
+  --line-soft: rgba(205, 214, 244, 0.12);
+  --line-strong: rgba(205, 214, 244, 0.22);
+  --accent-soft: rgba(255, 112, 89, 0.14);
+  --cinema-black: #11111b;
+}

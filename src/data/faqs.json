@@ -1,0 +1,62 @@
+[
+  {
+    "id": "what-is-animesky",
+    "question": "What is Anime Sky?",
+    "answer": "Anime Sky is a free anime streaming website where you can watch subtitled and dubbed anime online in HD. Watch anime and cartoons in your language including Hindi, Tamil, Telugu, English sub and dub. It uses AniList for titles, cover art, scores and airing schedules, with instant multi-server playback and optional account sync."
+  },
+  {
+    "id": "is-animesky-free",
+    "question": "Is Anime Sky free to use?",
+    "answer": "Yes. Anime Sky is completely free — there is no subscription and no payment required to browse the catalog or watch episodes. An optional free account only exists for syncing watch history, bookmarks, ratings and MAL/AniList progress across devices."
+  },
+  {
+    "id": "do-i-need-an-account",
+    "question": "Do I need an account to watch anime on Anime Sky?",
+    "answer": "No. You can search the catalog, open any title and play episodes as a guest. An account is only needed for account-backed features such as cloud sync, ratings, MyAnimeList/AniList sync, and your profile."
+  },
+  {
+    "id": "sub-and-dub",
+    "question": "Does Anime Sky have subtitles and dubbed anime?",
+    "answer": "Yes. Anime Sky lists both subtitled and dubbed versions whenever a source provides them, and Settings lets you choose your preferred audio track, title language, and character language. Availability still differs between titles and between episodes of the same title."
+  },
+  {
+    "id": "new-episodes",
+    "question": "How often are new episodes added?",
+    "answer": "Catalog and metadata refresh continuously from AniList, so newly released episodes normally appear shortly after they air. The homepage rails and the schedule page are the fastest way to see the latest additions."
+  },
+  {
+    "id": "is-animesky-safe",
+    "question": "Is Anime Sky safe?",
+    "answer": "Anime Sky does not ask for payment details or identity documents, browsing works without signing in, and the site runs no advertising. It stays free because the community supports it voluntarily via USDT (TRC20 or BEP20), which covers hosting and uptime. Report anything suspicious by emailing contact@animesky.cv."
+  },
+  {
+    "id": "where-does-data-come-from",
+    "question": "Where does Anime Sky get its anime data?",
+    "answer": "Titles, images, descriptions, scores, genres and airing information are requested from AniList, with AniZip and TMDB enrichment for episode details and artwork. Playback uses third-party streaming providers whose availability Anime Sky does not control."
+  },
+  {
+    "id": "does-animesky-host-video",
+    "question": "Does Anime Sky host the video files itself?",
+    "answer": "No. Anime Sky is a discovery and playback client: it does not host, store, or maintain a library of episode files on its own servers, which is why the DMCA page explains exactly what we can and cannot remove."
+  },
+  {
+    "id": "library-sync",
+    "question": "Can I sync my MyAnimeList or AniList progress?",
+    "answer": "Yes. Create a free account and connect MyAnimeList or AniList in Settings. Your watched episodes and ratings automatically sync to your connected library as you watch."
+  },
+  {
+    "id": "devices",
+    "question": "Can I watch Anime Sky on my phone, tablet or TV?",
+    "answer": "Yes. Anime Sky runs in any modern browser on phones, tablets, desktops and most TV browsers, and it can be installed as a Progressive Web App without going through an app store."
+  },
+  {
+    "id": "report-a-problem",
+    "question": "How do I report a broken video or a copyright issue?",
+    "answer": "Broken videos, wrong subtitles and bad sources can be reported using the Report button on any episode page or by emailing contact@animesky.cv. Copyright notices go to the DMCA & copyright page (dmca@animesky.cv) and must include the exact URL, title and episode reference."
+  },
+  {
+    "id": "does-animesky-track-me",
+    "question": "Does Anime Sky track my watch history?",
+    "answer": "Anime Sky does not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. Guest watch history and bookmarks are stored in your own browser’s local storage, the site runs no advertising, and metadata requests go directly from your browser to AniList."
+  }
+]

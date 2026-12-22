@@ -1,0 +1,27 @@
+# Local Cloudflare Pages Functions secrets (`wrangler pages dev`).
+# Copy to `.dev.vars` (gitignored) for local testing, and add these same keys
+# in Cloudflare Pages → Settings → Environment Variables (Encrypted/Secret).
+
+# Supabase (server-side verification + PostgREST for ratings, notifications, sync tokens)
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# TMDB Read Access Token (optional — enables HD episode stills & transparent title logos)
+TMDB_READ_TOKEN=
+
+# MyAnimeList OAuth2 (optional — enables MAL library sync & import/export)
+# Register callback URL as: https://<your-domain>/sync/callback
+MAL_CLIENT_ID=
+MAL_CLIENT_SECRET=
+
+# AniList OAuth2 (optional — enables AniList library sync & import/export)
+# Register callback URL as: https://<your-domain>/sync/callback
+ANILIST_CLIENT_ID=
+ANILIST_CLIENT_SECRET=
+
+# OAuth callback URL override (optional — defaults to `${requestOrigin}/sync/callback`)
+# OAUTH_REDIRECT_URL=https://your-domain.pages.dev/sync/callback
+
+# HMAC signing secret for stateless OAuth PKCE state (generate: openssl rand -hex 32)
+OAUTH_STATE_SECRET=

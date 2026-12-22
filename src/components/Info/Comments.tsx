@@ -1,0 +1,378 @@
+import React, { useEffect, useState } from 'react';
+import styled from 'styled-components';
+import { FaComments } from 'react-icons/fa';
+import { useTheme } from '../ThemeContext';
+import TacLoginNotice from '../TacLoginNotice';
+import type { Anime } from '../../hooks/animeInterface';
+
+// The Anime Community comments embed.
+//
+// The Info page renders it inline (`episodeNumber: 0`, `forceInline`), so
+// only the inline variant is built here; `forceInline` keeps the compact
+// bottom-sheet off. Strings and DOM order match the embed's markup, and
+// every class is prefixed qywzu_.
+//
+// Config keys / colorScheme probe / script loader:
+//   window.theAnimeCommunityConfig = { AniList_ID, episodeChapterNumber,
+//     mediaType, colorScheme, removeBorder, removePadding }
+//   https://theanimecommunity.com/embed.js  (id: anime-community-script)
+//   injected into <div id="anime-community-comment-section">.
+
+const FRAME_ID = 'anime-community-comment-section';
+const SCRIPT_ID = 'anime-community-script';
+const EMBED_JS = 'https://theanimecommunity.com/embed.js';
+// Resolved through a detached div so `color-mix` computes.
+const PRIMARY_PROBE = 'color-mix(in srgb, var(--primary-accent) 65%, black)';
+
+interface ColorScheme {
+  primaryColor: string;
+  backgroundColor: string;
+  dropDownTextColor: string;
+  strongTextColor: string;
+  primaryTextColor: string;
+  secondaryTextColor: string;
+  iconColor: string;
+  accentColor: string;
+}
+
+// Empty defaults; keys and values are compared field by field.
+const EMPTY_SCHEME: ColorScheme = {
+  primaryColor: '',
+  backgroundColor: '',
+  dropDownTextColor: '',
+  strongTextColor: '',
+  primaryTextColor: '',
+  secondaryTextColor: '',
+  iconColor: '',
+  accentColor: '',
+};
+const SCHEME_KEYS = Object.keys(EMPTY_SCHEME) as (keyof ColorScheme)[];
+const schemeEqual = (a: ColorScheme, b: ColorScheme): boolean =>
+  SCHEME_KEYS.every((k) => a[k] === b[k]);
+
+type TacWindow = Window & {
+  theAnimeCommunityConfig?: Record<string, unknown>;
+  theAnimeCommunity?: { reload?: () => void };
+};
+
+// Read a (custom) property from the root's computed style.
+const cssVar = (prop: string): string =>
+  getComputedStyle(document.documentElement)
+    .getPropertyValue(prop)
+    .trim();
+
+// Resolve a possibly-`color-mix` value to a concrete color.
+const resolveColor = (color: string): string => {
+  const probe = document.createElement('div');
+  probe.style.color = color;
+  probe.style.display = 'none';
+  document.documentElement.appendChild(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved;
+};
+
+// Build the colorScheme from the current theme's CSS variables.
+const buildScheme = (): ColorScheme => {
+  if (typeof document === 'undefined') return EMPTY_SCHEME;
+  const text = cssVar('--global-text');
+  return {
+    primaryColor: resolveColor(PRIMARY_PROBE),
+    backgroundColor: cssVar('--global-div'),
+    strongTextColor: text,
+    primaryTextColor: text,
+    dropDownTextColor: text,
+    secondaryTextColor: cssVar('--global-text-muted'),
+    iconColor: cssVar('--global-text-muted-strong'),
+    accentColor: cssVar('--global-border-color'),
+  };
+};
+
+// The comments flag lives in the settings record
+// (`localStorage['animesky:settings'].settings.comments ?? true`). The public
+// `useSettings()` shape doesn't expose it, so read it directly.
+const readCommentsSetting = (): boolean => {
+  try {
+    const raw = localStorage.getItem('animesky:settings');
+    if (!raw) return true;
+    const value = JSON.parse(raw)?.settings?.comments;
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'string') return value === 'Enabled' || value === 'true';
+    return true;
+  } catch {
+    return true;
+  }
+};
+
+// Module-level promise so remounts reuse the same <script>.
+let scriptPromise: Promise<void> | null = null;
+const ensureScript = (): Promise<void> => {
+  const w = window as TacWindow;
+  if (typeof document === 'undefined' || w.theAnimeCommunity?.reload)
+    return Promise.resolve();
+  if (scriptPromise) return scriptPromise;
+  scriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.getElementById(SCRIPT_ID);
+    if (existing) {
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener(
+        'error',
+        () => {
+          scriptPromise = null;
+          reject(new Error('TAC script load failed'));
+        },
+        { once: true },
+      );
+      return;
+    }
+    const el = document.createElement('script');
+    el.id = SCRIPT_ID;
+    el.src = EMBED_JS;
+    el.async = true;
+    el.onload = () => resolve();
+    el.onerror = () => {
+      scriptPromise = null;
+      reject(new Error('TAC script load failed'));
+    };
+    document.head.appendChild(el);
+  });
+  return scriptPromise;
+};
+
+// Styles, with the embed's class names applied through styled-components.
+
+const ButtonWrapper = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+  overflow: hidden;
+`;
+
+const CommentButton = styled.button`
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  color: var(--global-text);
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid var(--global-border-color);
+  border-radius: var(--global-border-radius);
+
+  &[data-active='true'] {
+    color: var(--primary-accent);
+    background-color: var(--primary-accent-tr);
+    border-color: var(--primary-accent);
+  }
+  &:hover {
+    background-color: var(--global-div);
+  }
+  &[data-active='true']:hover {
+    background-color: var(--primary-accent-tr);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+  svg {
+    font-size: 1rem;
+  }
+`;
+
+const TitleBar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  background-color: var(--global-div-tr);
+  justify-content: space-between;
+  padding: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--global-text);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover:not(:has(${ButtonWrapper}:hover)) {
+    background-color: var(--global-div);
+  }
+`;
+
+const TitleWrapper = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+`;
+
+const Label = styled.p`
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--global-text);
+`;
+
+const FrameWrap = styled.div<{ $hidden: boolean }>`
+  padding: 1.25rem;
+  @media (max-width: 500px) {
+    padding: 0 0.5rem 0.5rem;
+  }
+  ${({ $hidden }) => ($hidden ? 'display: none;' : '')}
+`;
+
+const Frame = styled.div`
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--global-border-radius);
+`;
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--global-text);
+  background-color: var(--global-div);
+  border: 1px solid var(--global-border-color);
+  border-radius: var(--global-border-radius);
+`;
+
+const Section = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  margin-left: 2rem;
+  @media (max-width: 950px) {
+    margin-left: 0;
+  }
+`;
+
+// Component
+
+export interface InfoCommentsProps {
+  media: Anime;
+  loading?: boolean;
+}
+
+const InfoComments: React.FC<InfoCommentsProps> = ({ media, loading = false }) => {
+  const { theme } = useTheme();
+  // The Comments setting, snapshotted at mount. Disabled means the section
+  // is absent entirely — no panel, and the embed script never loads.
+  const [commentsEnabled] = useState<boolean>(readCommentsSetting);
+  // Collapsed/expanded by clicking the title; starts from the setting above.
+  const [showFrame, setShowFrame] = useState<boolean>(commentsEnabled);
+  // ColorScheme, recomputed on theme change (deps [themeName, compact]).
+  const [scheme, setScheme] = useState<ColorScheme>(() => buildScheme());
+
+  // AniList id as a positive-integer string. the app's id is a
+  // number; the local Anime.id is a string, so normalize before the check.
+  const numericId = Number(media?.id);
+  const anilistId =
+    media?.id != null && Number.isFinite(numericId) && numericId > 0
+      ? String(numericId)
+      : null;
+  // Info has episodeNumber 0 → '0' overall.
+  const chapter = '0';
+  // The ANIME tab is always active here (no episode context).
+  const animeActive = true;
+  // Frame visible once loaded + id valid + not toggled off.
+  const visible = !loading && anilistId !== null && showFrame;
+
+  // Recompute the scheme after the theme class has been applied (rAF).
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      setScheme((prev) => {
+        const next = buildScheme();
+        return schemeEqual(prev, next) ? prev : next;
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [theme]);
+
+  // Publish config, load embed.js, then reload the embed.
+  useEffect(() => {
+    if (!commentsEnabled) return;
+    if (anilistId === null || chapter === null) return;
+    const w = window as TacWindow;
+    w.theAnimeCommunityConfig = {
+      AniList_ID: anilistId,
+      episodeChapterNumber: chapter,
+      mediaType: 'anime',
+      colorScheme: scheme,
+      removeBorder: 'true',
+      removePadding: 'true',
+    };
+    let cancelled = false;
+    ensureScript()
+      .then(() => {
+        if (!cancelled) w.theAnimeCommunity?.reload?.();
+      })
+      .catch(() => {
+        /* embed is optional — never break the page if TAC is unreachable */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [anilistId, chapter, scheme, commentsEnabled]);
+
+  // Timestamp bridge — re-dispatches TAC clicks for the Watch player.
+  // Origin-checked: only the TAC embed frame may drive player seeks.
+  useEffect(() => {
+    if (!commentsEnabled) return undefined;
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== 'https://theanimecommunity.com') return;
+      if (
+        e.data?.type === 'TAC-TIMESTAMP-CLICK' &&
+        typeof e.data?.time === 'number'
+      ) {
+        window.dispatchEvent(
+          new CustomEvent('comments:timestamp-click', {
+            detail: { time: e.data.time },
+          }),
+        );
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [commentsEnabled]);
+
+  // Comments off in Settings: no panel, no script, no notice.
+  if (!commentsEnabled) return null;
+
+  return (
+    <>
+      <TacLoginNotice />
+      <Section>
+      <Container>
+        <TitleBar onClick={() => setShowFrame((v) => !v)}>
+          <TitleWrapper>
+            <div>
+              <Label>The Anime Community</Label>
+              Comments
+            </div>
+            <ButtonWrapper>
+              <CommentButton
+                type='button'
+                data-active={animeActive ? 'true' : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowFrame(true);
+                }}
+              >
+                <FaComments />
+                {' ANIME'}
+              </CommentButton>
+              {/* EP {n} button is omitted: canShowEpisode is false (episodeNumber 0) */}
+            </ButtonWrapper>
+          </TitleWrapper>
+        </TitleBar>
+        <FrameWrap $hidden={!visible}>
+          <Frame id={FRAME_ID} />
+        </FrameWrap>
+      </Container>
+    </Section>
+    </>
+  );
+};
+
+export default InfoComments;

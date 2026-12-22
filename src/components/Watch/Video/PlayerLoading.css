@@ -1,0 +1,102 @@
+/* Player loading shell — persists from initial boot until the player mounts
+   and crossfades out smoothly without geometry shifts or unstyled images. */
+.watchPlayerLoadingShell {
+  width: 100%;
+  transition: opacity 0.45s ease;
+}
+
+.watchPlayerLoadingShell.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.watchPlayerLoading {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: var(--global-border-radius);
+}
+
+.watchPlayerLoadingStage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.watchPlayerLoadingPoster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.watchPlayerLoadingPoster.is-loaded {
+  opacity: 1;
+}
+
+.watchPlayerLoadingStatus {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 2.25rem 1rem 0.85rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 78%), rgb(0 0 0 / 0%));
+}
+
+.watchPlayerLoadingSpinner {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid rgb(255 255 255 / 22%);
+  border-top-color: rgb(255 255 255 / 88%);
+  border-radius: 50%;
+  animation: watchPlayerLoadingSpin 0.9s linear infinite;
+}
+
+@keyframes watchPlayerLoadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.watchPlayerLoadingHint {
+  max-width: 70vw;
+  overflow: hidden;
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 65%);
+}
+
+.watchPlayerLoadingMenuSpacer {
+  height: 2.5rem;
+  background: var(--global-div-tr);
+  border-top: 1px solid var(--global-border-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchPlayerLoadingShell,
+  .watchPlayerLoadingPoster {
+    transition: none;
+  }
+
+  .watchPlayerLoadingSpinner {
+    animation-duration: 2.4s;
+  }
+}
+

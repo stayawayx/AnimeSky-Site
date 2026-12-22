@@ -1,0 +1,74 @@
+# Anime Sky
+
+> Anime Sky (https://www.animesky.cv) — Watch anime online free.
+> Stream subbed and dubbed anime instantly on Anime Sky. Explore
+> trending anime and latest episodes. The catalog, scores and airing schedules
+> come from AniList. No account and no payment are required to browse or
+> watch; an optional free account syncs bookmarks, watch history, ratings,
+> and MyAnimeList / AniList progress across devices.
+
+Anime Sky is an independent anime discovery and streaming client. Video
+playback is delivered by third-party providers, and catalog metadata comes from
+AniList (graphql.anilist.co). It is not affiliated with AniList, TMDB,
+MyAnimeList, any studio, or any streaming network.
+
+## Key pages
+
+- Home — anime discovery hub: trending, airing now, top rated, movies: https://www.animesky.cv/
+- Series — ongoing and complete TV anime, sortable by popularity, score, newest: https://www.animesky.cv/series
+- Movies — feature films in the catalog: https://www.animesky.cv/movies
+- Trending — what is being watched this season: https://www.animesky.cv/trending
+- Schedule — weekly airing calendar grouped by weekday: https://www.animesky.cv/schedule
+- Shorts — vertical anime trailer feed: https://www.animesky.cv/shorts
+- Anime detail — synopsis, episode count, studio, score, genres, related titles: https://www.animesky.cv/info/{anilist-id}/{slug} (e.g. https://www.animesky.cv/info/16498/attack-on-titan)
+- Watch — the player and episode list for a title: https://www.animesky.cv/watch/{anilist-id}/{slug} (e.g. https://www.animesky.cv/watch/16498/attack-on-titan)
+- Search — text search over the AniList catalog: https://www.animesky.cv/search?query={term} (result URLs are noindex)
+- FAQ — how the site works, plainly answered: https://www.animesky.cv/faq
+- About — site overview, safety, support, contact: https://www.animesky.cv/about
+- Terms: https://www.animesky.cv/terms
+- Privacy: https://www.animesky.cv/privacy
+- Cookies & browser storage: https://www.animesky.cv/cookies
+- DMCA / copyright intake: https://www.animesky.cv/dmca
+- Notices & license: https://www.animesky.cv/license
+- Community guidelines: https://www.animesky.cv/community-guidelines
+- Full machine-readable summary of every page: https://www.animesky.cv/llms-full.txt
+
+## Content facts
+
+- Streaming is free; there is no subscription, paywall or paid tier. Voluntary
+  support via USDT (TRC20 or BEP20) funds hosting and uptime and never unlocks
+  features.
+- Accounts are optional and exist only for cross-device sync of bookmarks,
+  watch history, ratings, and MyAnimeList / AniList progress. Browsing and
+  watching work as a guest.
+- Sub and dub sources are selectable per episode whenever available;
+  availability differs by title and between episodes of the same title.
+- Titles, cover art, scores, genres and airing data come from AniList, with
+  AniZip and TMDB enrichment for episode artwork and details.
+- Themes: Dark (default), AniList, Catppuccin.
+- Installable as a PWA on Android, iOS and desktop Chrome; no app store needed.
+- The site runs no advertising and sets no advertising or tracking cookies.
+  Guest history and bookmarks live in the browser's local storage.
+- Site language: English (en-US). Catalog titles include English, romaji and
+  native names.
+
+## Contact & Community
+
+- General contact: contact@animesky.cv
+- Copyright / DMCA: dmca@animesky.cv
+- Discord: https://discord.animesky.cv
+- Telegram: https://telegram.animesky.cv
+- X (Twitter): https://x.animesky.cv
+
+## For machines
+
+- Sitemap index: https://www.animesky.cv/sitemap.xml
+  (`/sitemaps/pages.xml` for hub + policy pages, `/sitemaps/anime-N.xml` for
+  anime detail and watch pages).
+- Every URL in the sitemap is prerendered: it returns a full HTML document
+  whose `<title>`, `<meta name="description">`, `<link rel="canonical">`,
+  Open Graph tags and JSON-LD already describe that exact page.
+- Canonical host: https://www.animesky.cv (www, HTTPS). Every page is
+  self-canonical; `?ep=` query strings on watch URLs canonicalise to the base
+  watch URL.
+- NSFW titles, account pages and search-result URLs carry `noindex, nofollow`.
